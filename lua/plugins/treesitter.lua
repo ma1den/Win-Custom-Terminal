@@ -1,6 +1,7 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  branch = "master",
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
   config = function()
     require("nvim-treesitter.install").compilers = { "zig" }
@@ -9,7 +10,7 @@ return {
       sync_install = false,
       auto_install = true,
       ensure_installed = {"lua", "css", "html", "typescript"},
-      indent = { enable = true }, 
+      indent = { enable = true },
       highlight = {
         enable = true,
         additional_vim_regex_highlighting = false,

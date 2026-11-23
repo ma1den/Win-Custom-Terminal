@@ -10,8 +10,8 @@ opt.clipboard = "unnamedplus" -- Sync with system clipboard
 opt.termguicolors = true      -- Enable 24-bit RGB colors
 
 -- Indentation and Tabs
-opt.tabstop = 2               -- Number of spaces a tab counts for
-opt.shiftwidth = 2            -- Number of spaces for auto-indent
+opt.tabstop = 4               -- Number of spaces a tab counts for
+opt.shiftwidth = 4            -- Number of spaces for auto-indent
 opt.expandtab = true          -- Turn tabs into spaces
 opt.smartindent = true        -- Make indenting smart
 
