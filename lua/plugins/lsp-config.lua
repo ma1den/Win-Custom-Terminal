@@ -8,8 +8,8 @@ return {
         },
         opts = {
             -- List the LSP servers you want Mason to install automatically
-            ensure_installed = { 
-                "lua_ls", 
+            ensure_installed = {
+                "lua_ls",
                 "pyright",
                 "docker_compose_language_service",
                 "dockerls",
@@ -28,7 +28,7 @@ return {
             -- 2. Initialize mason-lspconfig (auto-installs & calls vim.lsp.enable())
             require("mason-lspconfig").setup(opts)
 
-            -- 3. Set keymapsonly when an LSP attaches to a buffer
+            -- 3. Set keymaps only when an LSP attaches to a buffer
             vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
                 callback = function(ev)
