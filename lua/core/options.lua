@@ -8,6 +8,7 @@ opt.splitbelow = true         -- Split horizontal windows below
 opt.mouse = "a"               -- Enable mouse support in all modes
 opt.clipboard = "unnamedplus" -- Sync with system clipboard
 opt.termguicolors = true      -- Enable 24-bit RGB colors
+opt.shellslash = true
 
 -- Indentation and Tabs
 opt.tabstop = 4               -- Number of spaces a tab counts for
