@@ -9,7 +9,7 @@ return {
       -- Install parsers synchronously (only applied to `ensure_installed`)
       sync_install = false,
       auto_install = true,
-      ensure_installed = {"lua", "css", "html", "typescript"},
+      ensure_installed = {"lua", "vim", "vimdoc", "css", "html", "typescript", "dockerfile", "yaml"},
       indent = { enable = true },
       highlight = {
         enable = true,

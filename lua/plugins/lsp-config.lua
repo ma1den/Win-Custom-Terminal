@@ -5,6 +5,7 @@ return {
         dependencies = {
             { "mason-org/mason.nvim", opts = {} },
             "neovim/nvim-lspconfig",
+            "hrsh7th/cmp-nvim-lsp", -- 1. Add cmp-nvim-lsp dependency
         },
         opts = {
             -- List the LSP servers you want Mason to install automatically
@@ -13,16 +14,40 @@ return {
                 "pyright",
                 "docker_compose_language_service",
                 "dockerls",
+                "ts_ls",
+                "html",
             },
         },
         config = function(_, opts)
-            -- 1. Apply custom server settings BEFORE mason-lspconfig enables them
+            -- 2. Get capabilities from cmp_nvim_lsp
+            local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+            -- 3. Apply capabilities globally to ALL LSP server
+            vim.lsp.config("*", {
+                capabilities = capabilities,
+            })
+
+            -- 4. Apply custom server settings BEFORE mason-lspconfig enables them
             vim.lsp.config("lua_ls", {
                 settings = {
                     Lua = {
                         diagnostics = { globals = { "vim" } },
                     },
                 },
+            })
+
+            vim.lsp.config("ts_ls", {
+                settings = {
+                    typescript = {
+                        inlayHints = {
+                            includeInlayParameterNameHints = "all",
+                        },
+                    },
+                },
+            })
+            
+            vim.lsp.config("html", {
+                filetypes = { "html", "templ" },
             })
 
             -- 2. Initialize mason-lspconfig (auto-installs & calls vim.lsp.enable())
