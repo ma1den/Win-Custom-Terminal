@@ -1,16 +1,15 @@
 return {
     {
-        "hrsh7th/cmp-nvim-lsp",
-    },
-    {
-        "L3MON4D3/LuaSnip",
-        dependencies = {
-            "saadparwaiz1/cmp_luasnip",
-            "rafamadriz/friendly-snippets",
-        },
-    },
-    {
         "hrsh7th/nvim-cmp",
+        event = "InsertEnter",
+        dependencies = {
+            { "hrsh7th/cmp-nvim-lsp", config = true },
+            "hrsh7th/cmp-buffer",
+            "hrsh7th/cmp-path",
+            "L3MON4D3/LuaSnip",
+            "rafamadriz/friendly-snippets",
+            "saadparwaiz1/cmp_luasnip",
+        },
         config = function()
             local cmp = require("cmp")
             local luasnip = require("luasnip")
@@ -22,6 +21,9 @@ return {
             luasnip.filetype_extend("yaml.docker-compose", { "docker-compoe", "yaml" })
 
             cmp.setup({
+                completion = {
+                    autocomplete = { require("cmp.types").cmp.TriggerEvent.TextChanged },
+                },
                 snippet = {
                     --REQUIRED - you must specify a snippet engine
                     expand = function(args)
